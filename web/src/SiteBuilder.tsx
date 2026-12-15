@@ -10,6 +10,50 @@ import "./SiteBuilder.css";
 
 const App = lazy(() => import("./App"));
 
+// Capture the callback type before Supabase consumes the URL fragment.
+const callbackType = new URLSearchParams(location.hash.slice(1)).get("type");
+const needsPassword = callbackType === "invite" || callbackType === "recovery";
+
+function PasswordSetup() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase || busy) return;
+    const form = new FormData(event.currentTarget);
+    const password = String(form.get("password"));
+    if (password !== form.get("confirm")) {
+      setError("The passwords do not match.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const result = await supabase.auth.updateUser({ password });
+      if (result.error) setError(result.error.message);
+      else window.location.replace("/admin");
+    } catch {
+      setError("Could not save your password. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="builder-card">
+      <h1>Set your MiamiFiles password</h1>
+      <form className="builder-form" onSubmit={submit}>
+        <label>New password <input type="password" name="password" autoComplete="new-password" minLength={12} required /></label>
+        <label>Confirm password <input type="password" name="confirm" autoComplete="new-password" minLength={12} required /></label>
+        <p>Use at least 12 characters.</p>
+        {error && <p role="alert">{error}</p>}
+        <button disabled={busy}>Save password</button>
+      </form>
+    </section>
+  );
+}
+
 function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -267,7 +311,7 @@ function Administration({ path }: { path: string }) {
     isAdministrator().then((allowed) => {
       if (!active) return;
       setAccess({ userId, allowed });
-      if (allowed && path === "/login") window.location.replace("/admin");
+      if (allowed && !needsPassword && path === "/login") window.location.replace("/admin");
     }).catch(() => { if (active) setError("Administrator access could not be checked."); });
     return () => { active = false; };
   }, [userId, path]);
@@ -293,10 +337,11 @@ function Administration({ path }: { path: string }) {
     <>
       <nav className="builder-nav" aria-label="Administration">
         <a href="/admin/pages">Pages</a>
+        <a href="/admin/password">Set password</a>
         <a href="/" target="_blank" rel="noreferrer">Public site</a>
         <button onClick={() => void signOut()}>Sign out</button>
       </nav>
-      {editId ? <Suspense fallback={<p>Loading editor…</p>}><PageEditor key={editId} pageId={editId} /></Suspense> : <PageList />}
+      {needsPassword || path === "/admin/password" ? <PasswordSetup /> : editId ? <Suspense fallback={<p>Loading editor…</p>}><PageEditor key={editId} pageId={editId} /></Suspense> : <PageList />}
     </>
   );
 }
