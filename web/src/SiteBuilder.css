@@ -1,0 +1,72 @@
+.builder-nav,
+.builder-toolbar {
+  padding: 12px clamp(12px, 3vw, 24px);
+  background: #fff;
+  border-bottom: 1px solid #d7dce5;
+}
+.builder-nav,
+.builder-metadata,
+.builder-toolbar-row,
+.builder-revisions li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.builder-nav button { margin-inline-start: auto; }
+.builder-card {
+  max-width: 620px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #d7dce5;
+  border-radius: 8px;
+}
+.builder-form { display: grid; gap: 12px; }
+.builder-form label,
+.builder-metadata label { display: grid; gap: 4px; min-width: 0; }
+.builder-metadata label { flex: 1 1 210px; }
+.builder-form input,
+.builder-metadata input {
+  width: 100%;
+  border: 1px solid #919cab;
+  border-radius: 4px;
+  padding: 8px;
+  font: inherit;
+}
+.builder-metadata { align-items: end; }
+.builder-toolbar p { margin: 8px 0; }
+.builder-toolbar [role="alert"],
+.builder-form [role="alert"] { color: #8e2632; }
+.builder-toolbar button,
+.builder-nav button,
+.builder-card button {
+  padding: 7px 12px;
+  border: 1px solid #a2aab9;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+}
+.builder-toolbar button:disabled { opacity: 0.55; cursor: default; }
+.builder-toolbar .builder-primary { background: #5935a6; color: #fff; border-color: #5935a6; }
+.builder-toolbar-row { margin-top: 8px; }
+.builder-revisions { padding-inline-start: 0; }
+.builder-revisions li { margin-bottom: 8px; }
+.builder-confirm { margin-top: 14px; padding: 16px; border: 1px solid #a2aab9; }
+.builder-confirm button { margin: 12px 8px 0 0; }
+.builder-public-message { min-height: 100vh; background: #f5f7f8; color: #17465e; padding: 32px; }
+
+#root:has(.builder-nav, .builder-card) {
+  width: 100%;
+  text-align: left;
+  color-scheme: light;
+  --text-h: #17465e;
+}
+.page-preview {
+  text-align: center;
+  background: #f5f7f8;
+  container-type: inline-size;
+}
+@container (max-width: 700px) {
+  .content-area { grid-template-columns: 1fr; gap: 30px; }
+}
