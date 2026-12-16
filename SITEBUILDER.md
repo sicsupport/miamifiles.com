@@ -86,6 +86,10 @@ Preview at /feed-preview.html?rss in Vite. The refresh script targets the local 
 
 ## Imported feeds
 
-The local preview reads ordered card arrays from public.feed_sources. The local importer makes preview rows readable and the feed-images bucket public on loopback. The feed-originals bucket remains private and contains original photos and MiamiFiles data keyed by SHA-256. The migration creates private buckets and no content. The production site has no imported data from this workflow.
+The local preview reads ordered card arrays from public.feed_sources. The local importer makes preview rows readable and the feed-images bucket public on loopback. The feed-originals bucket remains private and contains original photos and MiamiFiles data keyed by SHA-256. The migration creates private buckets and no content. Hosted MiamiFiles contains three hidden feeds and two private buckets. The public homepage does not display them.
 
 From web, scripts/import-feeds.mjs accepts the prepared feed directory (photos.json, stories.json, filings.json and WebP files) and the extracted public source directory as positional arguments. Running it replaces local preview rows. Do not reset the local database or storage without backing up both. Git does not include imported content.
+
+## Cloudflare branch previews
+
+Use the web root directory, npm run build and npx wrangler preview in Previews Base. Configure VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY as build variables. The branch preview renders the saved site. For the populated local demo, run npm run dev from web with local Supabase running and open /feed-preview.html.
