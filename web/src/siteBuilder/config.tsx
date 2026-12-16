@@ -1,3 +1,4 @@
+import { feedBlock, rssBlock } from "./FeedBlock";
 import type { Config } from "@puckeditor/core";
 import "../App.css";
 
@@ -11,6 +12,8 @@ const paragraph = { type: "textarea" } as const;
 
 export const config: Config = {
   components: {
+    VerticalFeeds: feedBlock,
+    RssSubscriber: rssBlock,
     Masthead: {
       fields: { brand: text, tagline: text, login: text },
       defaultProps: { brand: "MiamiFiles", tagline: "Discover. Connect. Share.", login: "Log in" },

@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "rss:refresh": "node scripts/rss.mjs",
+    "rss:watch": "node scripts/rss.mjs --watch"
   },
   "dependencies": {
     "@puckeditor/core": "^0.24.2",
@@ -24,6 +26,7 @@
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
+    "saxes": "^6.0.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   }

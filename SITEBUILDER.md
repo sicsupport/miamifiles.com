@@ -71,3 +71,21 @@ To revoke access delete that UUID from sitebuilder_private.administrators and si
 - For a new installation allocate a new project ID, free local ports, hosted project and deployment. Copy only reviewed source modules and migrations. Supply a new registry, assets, seed, domain, client variables and separately verified admins. Never copy local state, linked project files, secrets or database exports.
 - Record the upstream revision and compare changes against that baseline before upgrading. Merge reusable changes selectively. Keep migration history append-only. Support existing block names and props across historical revisions before renaming or removing blocks. Test old revisions and new installs. Never reseed over edited content. Extract a shared package only when repeated changes justify versioning it.
 - Run npm run lint --prefix web and npm run build --prefix web. Serve with npm run preview --prefix web. With Playwright MCP compare desktop and mobile against the previous homepage. Test logged-out, ordinary and admin access, undo, Guided approval, Manual field edits, draft isolation, publish confirmation, restoration and logout. Verify RLS and denied writes directly as ordinary users. Use separate browser sessions and disposable test accounts. Check the migration preview again before any approved release.
+
+## RSS subscriptions
+
+In Manual mode add **RSS subscriber** for a standalone feed, or select a subscription in any Vertical feed carousel column. RSS takes precedence over the selected Supabase feed and manual cards. The included demo uses fictional sample entries.
+
+Register trusted public feeds in `web/src/siteBuilder/subscriptions.json` with a unique lowercase slug as `id`, a display `name`, and the final HTTPS feed `url` without redirects or secrets. This registry ships to the browser. Run these commands from web.
+
+- `npm run rss:refresh` writes up to 50 entries per source to local Supabase public.feed_sources in feed order. Failed imports retain the previous snapshot.
+- `npm run rss:watch` refreshes locally every 15 minutes while running. Open RSS components recheck snapshots every 15 minutes.
+- `node --test scripts/rss.test.mjs` checks the parser.
+
+Preview at /feed-preview.html?rss in Vite. The refresh script targets the local stack only. No hosted refresh is installed.
+
+## Imported feeds
+
+The local preview reads ordered card arrays from public.feed_sources. The local importer makes preview rows readable and the feed-images bucket public on loopback. The feed-originals bucket remains private and contains original photos and MiamiFiles data keyed by SHA-256. The migration creates private buckets and no content. The production site has no imported data from this workflow.
+
+From web, scripts/import-feeds.mjs accepts the prepared feed directory (photos.json, stories.json, filings.json and WebP files) and the extracted public source directory as positional arguments. Running it replaces local preview rows. Do not reset the local database or storage without backing up both. Git does not include imported content.

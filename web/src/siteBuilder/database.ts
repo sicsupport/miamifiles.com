@@ -1,12 +1,8 @@
-import { createClient } from "@supabase/supabase-js";
 import type { Data } from "@puckeditor/core";
 import { isPageData } from "./drafts";
 
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-export const supabase = url && key?.startsWith("sb_publishable_")
-  ? createClient(url, key)
-  : null;
+import {supabase} from "./client";
+export {supabase};
 
 export interface RevisionInput {
   title: string;
