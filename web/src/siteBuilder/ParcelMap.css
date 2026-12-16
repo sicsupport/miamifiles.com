@@ -1,4 +1,4 @@
-.pm{container-type:inline-size;max-width:1380px;margin:auto;padding:clamp(10px,3vw,40px);color:#102939;font:15px/1.45 Arial,sans-serif;color-scheme:light}
+.pm{width:100%;container-type:inline-size;max-width:1380px;margin:auto;padding:clamp(10px,3vw,40px);color:#102939;font:15px/1.45 Arial,sans-serif;color-scheme:light}
 .pm-tools{border-top:4px solid #006e69;padding:18px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pm h2,.pm h3{font:bold 28px/1.15 Georgia,serif;color:#102939;margin:0 auto 0 0}
 .pm-tools>*:not(h2),.pm aside button{border:1px solid #c6d5d9;background:white;color:#102939;padding:10px 12px;font:inherit;border-radius:5px;max-width:100%}

@@ -1,3 +1,4 @@
+import "./src/index.css";
 import {createRoot} from "react-dom/client";
 import {Puck, Render, type Data} from "@puckeditor/core";
 import "@puckeditor/core/puck.css";

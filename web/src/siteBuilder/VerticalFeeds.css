@@ -1,4 +1,4 @@
-.vf{container-type:inline-size;max-width:1380px;margin:auto;padding:clamp(10px,3vw,40px);font:15px/1.45 Arial,sans-serif;color:#102939;color-scheme:light}
+.vf{width:100%;container-type:inline-size;max-width:1380px;margin:auto;padding:clamp(10px,3vw,40px);font:15px/1.45 Arial,sans-serif;color:#102939;color-scheme:light}
 .vf-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:22px}
 .vf-grid>div{--ink:#006e69}
 .vf-grid>div:nth-child(2){--ink:#245295}
