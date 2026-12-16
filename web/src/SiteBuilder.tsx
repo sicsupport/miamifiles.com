@@ -294,6 +294,15 @@ function PublicPage({ slug }: { slug: string }) {
   </main>;
 }
 
+function MapPreview(){
+  const columns=structuredClone(config.components.CarouselColumns.defaultProps!);
+  for(const key of ["left","middle","right"]) columns[key][0].props.id="preview-"+key;
+  return <Render config={config} data={{root:{},content:[
+    {type:"ParcelMap",props:{...config.components.ParcelMap.defaultProps,id:"preview-map"}},
+    {type:"CarouselColumns",props:{...columns,id:"preview-columns"}}
+  ]}}/>;
+}
+
 function Administration({ path }: { path: string }) {
   const [session, setSession] = useState<Session | null>();
   const [access, setAccess] = useState<{ userId: string; allowed: boolean }>();
@@ -337,11 +346,12 @@ function Administration({ path }: { path: string }) {
     <>
       <nav className="builder-nav" aria-label="Administration">
         <a href="/admin/pages">Pages</a>
+        <a href="/admin/map-preview">Map preview</a>
         <a href="/admin/password">Set password</a>
         <a href="/" target="_blank" rel="noreferrer">Public site</a>
         <button onClick={() => void signOut()}>Sign out</button>
       </nav>
-      {needsPassword || path === "/admin/password" ? <PasswordSetup /> : editId ? <Suspense fallback={<p>Loading editor…</p>}><PageEditor key={editId} pageId={editId} /></Suspense> : <PageList />}
+      {needsPassword || path === "/admin/password" ? <PasswordSetup /> : path === "/admin/map-preview" ? <MapPreview/> : editId ? <Suspense fallback={<p>Loading editor…</p>}><PageEditor key={editId} pageId={editId} /></Suspense> : <PageList />}
     </>
   );
 }

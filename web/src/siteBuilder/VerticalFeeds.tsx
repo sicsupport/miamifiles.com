@@ -1,10 +1,11 @@
+import {ParcelSelection} from "./parcelSelection";
 import {createContext, useContext, type ReactNode} from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./VerticalFeeds.css";
 import {supabase} from "./client";
 import subscriptions from "./subscriptions.json";
 
-type Card = { title:string; meta?:string; body:string; image?:string; link?:string };
+type Card = { folio?:string; file?:string; title:string; meta?:string; body:string; image?:string; link?:string };
 type Column = { heading:string; source?:string; rss?:string; cards?:Card[] };
 type Props = { columns:Column[]; visible:number; seconds:number };
 
@@ -18,7 +19,16 @@ function Carousel({column,visible,seconds}:{column:Column; visible:number; secon
   const modal=useRef<HTMLDialogElement>(null);
   const subscription=subscriptions.find(s=>s.id===column.rss);
   const path=subscription ? "rss-"+subscription.id : column.source;
-  const cards=path ? remote : column.cards;
+  const {selected,choose}=useContext(ParcelSelection);
+  const all=path ? remote : column.cards;
+  const cards=selected && all ? all.filter(card=>{
+    if(card.folio) return selected.folios.includes(card.folio.replace(/-/g,""));
+    const key=path==="photos" ? card.file : card.title;
+    return path && key && selected.related?.[path]?.includes(key);
+  }) : all;
+  useEffect(()=>{
+    rail.current?.scrollTo({top:0,behavior:"instant"});
+  },[selected]);
   const last=Math.max(0,(cards?.length??0)-visible);
   useEffect(()=>{
     if(!path) return;
@@ -27,18 +37,26 @@ function Carousel({column,visible,seconds}:{column:Column; visible:number; secon
       try {
         const db=supabase;
         if(!db || !path) throw Error("Missing feed connection");
-        const {data,error}=await db.from("feed_sources").select("cards")
+        const {data,error}=await db.from("feed_sources").select("cards,visible")
           .eq("id",path).abortSignal(controller.signal).single();
         if(error || !Array.isArray(data?.cards)) throw Error("Feed unavailable");
+        const files=[...new Set<string>(data.cards.flatMap((c:Card)=>c.image?[c.image]:[]))];
+        const storage=db.storage.from("feed-images");
+        const signed=new Map<string,string>();
+        if(files.length && !data.visible){
+          const result=await storage.createSignedUrls(files,3600);
+          for(const row of result.data??[]) if(row.path && row.signedUrl) signed.set(row.path,row.signedUrl);
+        }
         const items=data.cards.map((card:Card)=>({
           ...card,
-          image:card.image ? db.storage.from("feed-images").getPublicUrl(card.image).data.publicUrl : undefined
+          file:card.image,
+          image:card.image ? (data.visible ? storage.getPublicUrl(card.image).data.publicUrl : signed.get(card.image)) : undefined
         }));
         if(!controller.signal.aborted) setRemote(items);
       } catch { if(!controller.signal.aborted) setRemote(previous=>previous??[]); }
     }
     void load();
-    const timer=column.rss ? setInterval(load, 15*60*1000) : undefined;
+    const timer=setInterval(load, (column.rss ? 15 : 50)*60*1000);
     return ()=>{controller.abort();clearInterval(timer)};
   },[path,column.rss]);
   const move=useCallback((i:number)=>{
@@ -59,6 +77,8 @@ function Carousel({column,visible,seconds}:{column:Column; visible:number; secon
       <button aria-label="Previous card" disabled={!index} onClick={()=>move(index-1)}>↑</button>
       <button aria-label="Next card" disabled={index>=last} onClick={()=>move(index+1)}>↓</button>
     </header>
+    {selected && <button className="vf-filter" onClick={()=>choose(undefined)}
+      aria-label={"Clear property filter for "+selected.address}>{selected.address} · {cards?.length??0} matches ×</button>}
     <div ref={rail} className="vf-rail" onScroll={({currentTarget:t})=>setIndex(Math.round(t.scrollTop*visible/t.clientHeight))}
       onKeyDown={e=>{
         if(e.key==="ArrowUp" || e.key==="ArrowDown"){
@@ -68,7 +88,7 @@ function Carousel({column,visible,seconds}:{column:Column; visible:number; secon
           move(next);
         }
       }}>
-      {!cards?.length && <p>{cards===null?"Loading…":"No cards available"}</p>}
+      {!cards?.length && <p>{cards===null?"Loading…":selected && all?.length?"No matching records for this property.":"No cards available"}</p>}
       {cards?.map((card,i)=><button key={i} className="vf-card" style={{height:100/visible+"%"}}
         onClick={()=>{setDetail(card);modal.current?.showModal()}}>
         {card.image && <img loading="lazy" alt="" src={card.image}/>}

@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from "react";
+import {useContext,useEffect,useMemo,useRef,useState} from "react";
 import L from "leaflet";
 import "leaflet.markercluster";
 import "leaflet/dist/leaflet.css";
@@ -6,7 +6,7 @@ import "leaflet.markercluster/dist/MarkerCluster.css";
 import {supabase} from "./client";
 import "./ParcelMap.css";
 
-type Point = {id:string;lat:number;lng:number;title:string;address:string;folio:string;group:string};
+import {ParcelSelection,type Point} from "./parcelSelection";
 const groups:Record<string,string>={
   "1_CITADEL_KEN_GRIFFIN":"Citadel & Ken Griffin",
   "2_ALL_ONGOING_LAND_GRABS":"Development activity",
@@ -69,7 +69,7 @@ export default function ParcelMap({heading,height}:{heading:string;height:number
   const [message,setMessage]=useState("Loading locations…");
   const [search,setSearch]=useState("");
   const [group,setGroup]=useState("");
-  const [selected,choose]=useState<Point>();
+  const {selected,choose}=useContext(ParcelSelection);
   useEffect(()=>{
     let active=true;
     async function load(){
@@ -108,6 +108,7 @@ export default function ParcelMap({heading,height}:{heading:string;height:number
           <small>{groups[selected.group]}</small>
           <h3>{selected.title}</h3><p>{selected.address}</p>
           <small>Folio</small><p>{selected.folio}</p>
+          {selected.related && <p role="status">{selected.related.photos.length} photos · {selected.related.stories.length} stories · {selected.related.filings.length} filing reviews</p>}
           <small>Coordinates</small><p>{selected.lat}, {selected.lng}</p>
           <a href={`https://www.openstreetmap.org/?mlat=${selected.lat}&mlon=${selected.lng}#map=18/${selected.lat}/${selected.lng}`} target="_blank" rel="noreferrer">Open in OpenStreetMap ↗</a>
         </div>:<>

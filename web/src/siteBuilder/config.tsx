@@ -1,3 +1,4 @@
+import {ParcelScope} from "./ParcelScope";
 import { Suspense } from "react";
 import { ParcelMap } from "./LazyParcelMap";
 import { carouselBlock, layoutBlock, feedBlock, rssBlock } from "./FeedBlock";
@@ -13,6 +14,7 @@ const text = { type: "text" } as const;
 const paragraph = { type: "textarea" } as const;
 
 export const config: Config = {
+  root:{render:({children}:{children:React.ReactNode})=><ParcelScope>{children}</ParcelScope>},
   components: {
     ParcelMap: {
       label: "Parcel map",

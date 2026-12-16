@@ -13,7 +13,7 @@ const content = {
     {label:"Development stories",value:"stories"},{label:"Filing reviews",value:"filings"}
   ]},
   cards:{type:"array",getItemSummary:c=>c.title,arrayFields:{
-    title:text,meta:text,body:{type:"textarea"},image:text,link:text
+    title:text,meta:text,folio:{...text,label:"Parcel folio (optional)"},body:{type:"textarea"},image:text,link:text
   }}
 } satisfies Record<string,Field>;
 const controls = {
