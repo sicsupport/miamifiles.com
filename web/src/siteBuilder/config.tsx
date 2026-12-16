@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { ParcelMap } from "./LazyParcelMap";
 import { carouselBlock, layoutBlock, feedBlock, rssBlock } from "./FeedBlock";
 import type { Config } from "@puckeditor/core";
 import "../App.css";
@@ -12,6 +14,12 @@ const paragraph = { type: "textarea" } as const;
 
 export const config: Config = {
   components: {
+    ParcelMap: {
+      label: "Parcel map",
+      fields: {heading:text,height:{type:"number",label:"Height in pixels",min:360,max:900}},
+      defaultProps:{heading:"Miami parcel explorer",height:520},
+      render:({heading,height})=><Suspense fallback={<p>Loading map…</p>}><ParcelMap heading={heading} height={height}/></Suspense>
+    },
     VerticalCarousel: carouselBlock,
     CarouselColumns: layoutBlock,
     VerticalFeeds: feedBlock,

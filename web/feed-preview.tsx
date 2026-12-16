@@ -9,8 +9,9 @@ if(type==="CarouselColumns"){
   for(const key of ["left","middle","right"]) props[key][0].props.id="preview-"+key;
 }
 const data:Data = {root:{},content:[{type,props:{...props,id:"preview"}}]};
+if(location.search.includes("map")) data.content.unshift({type:"ParcelMap",props:{id:"map",...config.components.ParcelMap.defaultProps}});
 createRoot(document.getElementById("root")!).render(
-  location.search === "?edit"
+  location.search.includes("edit")
     ? <Puck config={config} data={data} overrides={{headerActions:()=> <span>Local demo · Changes reset on reload</span>}}/>
     : <Render config={config} data={data}/>
 );

@@ -1,0 +1,30 @@
+.pm{container-type:inline-size;max-width:1380px;margin:auto;padding:clamp(10px,3vw,40px);color:#102939;font:15px/1.45 Arial,sans-serif;color-scheme:light}
+.pm-tools{border-top:4px solid #006e69;padding:18px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pm h2,.pm h3{font:bold 28px/1.15 Georgia,serif;color:#102939;margin:0 auto 0 0}
+.pm-tools>*:not(h2),.pm aside button{border:1px solid #c6d5d9;background:white;color:#102939;padding:10px 12px;font:inherit;border-radius:5px;max-width:100%}
+.pm button,.pm select{cursor:pointer}
+.pm-body{display:grid;grid-template-columns:1fr 32%;grid-template-rows:100%;background:white;border:1px solid #c6d5d9}
+.pm-canvas{position:relative;isolation:isolate;min-width:0}
+.pm-canvas>div{height:100%}
+.pm-canvas>span{position:absolute;bottom:24px;left:8px;background:white;z-index:1000;padding:6px}
+.pm .pm-count,.pm .pm-dot{display:grid;place-items:center;border-radius:50%;background:#006e69;color:white;border:3px solid white;box-shadow:0 1px 6px #1236;font:bold 14px Arial}
+.pm .pm-dot{background:#c44320}
+.pm aside{overflow:auto;overflow-wrap:anywhere}
+.pm aside strong,.pm small{display:block;color:#006e69;font:bold 12px Arial;text-transform:uppercase;letter-spacing:1px}
+.pm aside strong{position:sticky;top:0;background:#e9f4f2;padding:16px}
+.pm aside>button{display:block;border:none;border-radius:0;border-bottom:1px solid #e2e9eb;width:100%;text-align:left;padding:15px;font-weight:bold}
+.pm aside button:hover,.pm-tools button:hover{background:#edf7f6}
+.pm aside span{display:block;margin-top:6px;font-size:13px;font-weight:400;color:#536774}
+.pm-detail,.pm aside>p{padding:20px}
+.pm small{margin:24px 0 8px}
+.pm-detail p{margin:6px 0 16px}
+.pm-detail a{color:#006e69}
+.pm footer{background:transparent;text-align:left;padding:10px 0;color:#526574;font:13px/1.5 Arial}
+@container(max-width:760px){
+ .pm-body{grid-template-columns:100%;grid-template-rows:55% 45%;min-height:540px}
+ .pm-tools h2,.pm-tools input{width:100%}
+ .pm-tools select{flex:1;min-width:0}
+ .pm-detail{padding:12px}
+ .pm h3{font-size:19px}
+ .pm small{margin-top:12px}
+}
