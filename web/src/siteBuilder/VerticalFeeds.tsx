@@ -1,3 +1,4 @@
+import {createContext, useContext, type ReactNode} from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./VerticalFeeds.css";
 import {supabase} from "./client";
@@ -86,6 +87,13 @@ function Carousel({column,visible,seconds}:{column:Column; visible:number; secon
 }
 
 export function VerticalFeeds({columns,visible,seconds}:Props){
+  const setHeading = useContext(HeadingContext);
+  const heading = columns[0]?.heading;
+  useEffect(()=>{setHeading?.(heading);return ()=>setHeading?.("")},[setHeading,heading]);
+  return <FeedGroup columns={columns} visible={visible} seconds={seconds}/>;
+}
+
+function FeedGroup({columns,visible,seconds}:Props){
   const [selected,select]=useState(0);
   const active=Math.min(selected,columns.length-1);
   return <div className="vf"><nav aria-label="Choose feed">
@@ -95,4 +103,26 @@ export function VerticalFeeds({columns,visible,seconds}:Props){
       <Carousel column={column} visible={visible} seconds={seconds}/>
     </div>)}
   </div></div>
+}
+
+const HeadingContext = createContext<((heading:string)=>void)|null>(null);
+
+export function FeedLayout({slots,editing}:{slots:ReactNode[];editing:boolean}){
+  const [selected,select]=useState(0);
+  const [left,setLeft]=useState("");
+  const [middle,setMiddle]=useState("");
+  const [right,setRight]=useState("");
+  const setters=[setLeft,setMiddle,setRight];
+  const headings=[left,middle,right];
+  return <div className={editing?"vf vf-layout vf-edit":"vf vf-layout"}>
+    <nav aria-label="Choose feed">
+      {headings.map((heading,i)=><button key={i} aria-pressed={selected===i}
+        onClick={()=>select(i)}>{heading || "Column "+(i+1)}</button>)}
+    </nav>
+    <div className="vf-grid">
+      {slots.map((slot,i)=><div key={i} className={i===selected?"vf-active":i===(selected+1)%3?"vf-next":""}>
+        <HeadingContext.Provider value={setters[i]}>{slot}</HeadingContext.Provider>
+      </div>)}
+    </div>
+  </div>
 }

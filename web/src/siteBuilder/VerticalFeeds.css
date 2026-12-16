@@ -36,3 +36,9 @@
 @container(max-width:640px){.vf-grid>div.vf-next{display:none}}
 @container(max-width:360px){.vf header small{display:none}.vf h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.vf-rail{scroll-behavior:auto}.vf-play{display:none}}
+.vf-layout .vf{padding:0}
+.vf-layout .vf-grid .vf-grid>div{--ink:inherit}
+.vf-layout .vf-card strong{font-size:clamp(18px,6cqw,26px)}
+.vf nav:has(>button:only-child),.vf-edit>nav{display:none}
+.vf-edit>.vf-grid{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));grid-auto-flow:row}
+.vf-edit>.vf-grid>div{display:block!important;order:0}

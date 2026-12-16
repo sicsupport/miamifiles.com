@@ -1,4 +1,4 @@
-import { feedBlock, rssBlock } from "./FeedBlock";
+import { carouselBlock, layoutBlock, feedBlock, rssBlock } from "./FeedBlock";
 import type { Config } from "@puckeditor/core";
 import "../App.css";
 
@@ -12,6 +12,8 @@ const paragraph = { type: "textarea" } as const;
 
 export const config: Config = {
   components: {
+    VerticalCarousel: carouselBlock,
+    CarouselColumns: layoutBlock,
     VerticalFeeds: feedBlock,
     RssSubscriber: rssBlock,
     Masthead: {
