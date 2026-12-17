@@ -1,0 +1,32 @@
+.dm{width:100%;max-width:1220px;margin:0 auto;padding:clamp(14px,3vw,40px);font:15px/1.5 system-ui,sans-serif;letter-spacing:normal;text-align:left;color:#183849;background:#f3f7f8;color-scheme:light;min-height:85vh}
+.dm,.dm *{box-sizing:border-box}
+.dm h1,.dm h2{margin:0;color:#13354a;letter-spacing:-.03em;font:700 32px/1.25 system-ui}
+.dm h2{font-size:22px;margin-bottom:16px}
+.dm small,.dm th{color:#27665f;font:bold 12px system-ui;letter-spacing:.08em;text-transform:uppercase}
+.dm-title,.dm-actions,.dm nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.dm-title,.dm-actions{justify-content:space-between}
+.dm button,.dm input,.dm textarea,.dm select{max-width:100%;background:white;color:inherit;border:1px solid #b7cbd2;border-radius:6px;padding:9px 12px;font:inherit;min-width:0}
+.dm button{cursor:pointer;font-weight:600}
+.dm button:hover{border-color:#076e6b}
+.dm button:disabled{opacity:.55;cursor:default}
+.dm .primary,.dm nav button[aria-pressed=true]{background:#006b65;color:white;border-color:#006b65}
+.dm section{padding:clamp(12px,2vw,24px);background:white;border:1px solid #d7e3e6;border-radius:10px}
+.dm .dm-scroll{overflow:auto;max-height:65vh;margin-top:14px}
+.dm table{width:100%;border-collapse:collapse}
+.dm th{position:sticky;top:0;background:#eaf3f3}
+.dm th,.dm td{padding:12px;border-bottom:1px solid #e0ebef;text-align:left;vertical-align:middle}
+.dm td:first-child{width:65%;font-weight:600;overflow-wrap:anywhere}
+.dm td span,.dm p{display:block;color:#526b7b;font:400 14px/1.5 system-ui;margin:4px 0}
+.dm td b{color:#945008}
+.dm fieldset{padding:0;margin:0;border:0;min-width:0;display:grid;gap:16px}
+.dm label{font-weight:600}
+.dm fieldset label,.dm td label{display:grid;gap:5px;min-width:0}
+.dm label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px}
+.dm input,.dm textarea,.dm select{font-weight:400}
+.dm input[type=search]{width:min(380px,100%)}
+.dm textarea{resize:vertical}
+.dm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dm img{max-height:260px;max-width:100%;object-fit:contain}
+.dm [role=status],.dm-confirm{background:#e7f5f3;color:#164d50;padding:14px;margin-bottom:12px}
+.dm [role=alert]{color:#a42b1d}
+@media(max-width:660px){.dm-pair{grid-template-columns:1fr}.dm th,.dm td{padding:7px}.dm nav{flex-wrap:nowrap;overflow:auto}.dm nav button{white-space:nowrap}}

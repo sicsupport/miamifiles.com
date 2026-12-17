@@ -303,6 +303,8 @@ function MapPreview(){
   ]}}/>;
 }
 
+const DataManager=lazy(()=>import("./DataManager"));
+
 function Administration({ path }: { path: string }) {
   const [session, setSession] = useState<Session | null>();
   const [access, setAccess] = useState<{ userId: string; allowed: boolean }>();
@@ -346,12 +348,13 @@ function Administration({ path }: { path: string }) {
     <>
       <nav className="builder-nav" aria-label="Administration">
         <a href="/admin/pages">Pages</a>
+        <a href="/admin/data">Data Manager</a>
         <a href="/admin/map-preview">Map preview</a>
         <a href="/admin/password">Set password</a>
         <a href="/" target="_blank" rel="noreferrer">Public site</a>
         <button onClick={() => void signOut()}>Sign out</button>
       </nav>
-      {needsPassword || path === "/admin/password" ? <PasswordSetup /> : path === "/admin/map-preview" ? <MapPreview/> : editId ? <Suspense fallback={<p>Loading editor…</p>}><PageEditor key={editId} pageId={editId} /></Suspense> : <PageList />}
+      {needsPassword || path === "/admin/password" ? <PasswordSetup /> : path === "/admin/map-preview" ? <MapPreview/> : path === "/admin/data" ? <Suspense fallback={<p>Loading…</p>}><DataManager/></Suspense> : editId ? <Suspense fallback={<p>Loading editor…</p>}><PageEditor key={editId} pageId={editId} /></Suspense> : <PageList />}
     </>
   );
 }

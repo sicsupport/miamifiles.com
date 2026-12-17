@@ -9,7 +9,7 @@ const content = {
   heading:text,
   rss:{type:"select",label:"RSS subscription",options:[{label:"Use Supabase feed or manual cards",value:""},...options]},
   source:{type:"select",label:"Supabase feed",options:[
-    {label:"Manual cards",value:""},{label:"Exhibits",value:"photos"},
+    {label:"News & articles",value:"news"},{label:"Developers",value:"developers"},{label:"Manual cards",value:""},{label:"Exhibits",value:"photos"},
     {label:"Development stories",value:"stories"},{label:"Filing reviews",value:"filings"}
   ]},
   cards:{type:"array",getItemSummary:c=>c.title,arrayFields:{

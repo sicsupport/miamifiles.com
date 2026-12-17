@@ -5,7 +5,7 @@ import "./VerticalFeeds.css";
 import {supabase} from "./client";
 import subscriptions from "./subscriptions.json";
 
-type Card = { folio?:string; file?:string; title:string; meta?:string; body:string; image?:string; link?:string };
+type Card = { media?:string; folio?:string; file?:string; title:string; meta?:string; body:string; image?:string; link?:string };
 type Column = { heading:string; source?:string; rss?:string; cards?:Card[] };
 type Props = { columns:Column[]; visible:number; seconds:number };
 
@@ -22,7 +22,7 @@ function Carousel({column,visible,seconds}:{column:Column; visible:number; secon
   const {selected,choose}=useContext(ParcelSelection);
   const all=path ? remote : column.cards;
   const cards=selected && all ? all.filter(card=>{
-    if(card.folio) return selected.folios.includes(card.folio.replace(/-/g,""));
+    if(card.folio!==undefined) return selected.folios.includes(card.folio.replace(/-/g,""));
     const key=path==="photos" ? card.file : card.title;
     return path && key && selected.related?.[path]?.includes(key);
   }) : all;
@@ -47,10 +47,15 @@ function Carousel({column,visible,seconds}:{column:Column; visible:number; secon
           const result=await storage.createSignedUrls(files,3600);
           for(const row of result.data??[]) if(row.path && row.signedUrl) signed.set(row.path,row.signedUrl);
         }
+        const media=data.cards.flatMap((c:Card)=>c.media?[c.media]:[]);
+        if(media.length){
+          const result=await db.storage.from("editor-media").createSignedUrls(media,3600);
+          for(const row of result.data??[]) if(row.path && row.signedUrl) signed.set(row.path,row.signedUrl);
+        }
         const items=data.cards.map((card:Card)=>({
           ...card,
           file:card.image,
-          image:card.image ? (data.visible ? storage.getPublicUrl(card.image).data.publicUrl : signed.get(card.image)) : undefined
+          image:card.media ? signed.get(card.media) : card.image ? (data.visible ? storage.getPublicUrl(card.image).data.publicUrl : signed.get(card.image)) : undefined
         }));
         if(!controller.signal.aborted) setRemote(items);
       } catch { if(!controller.signal.aborted) setRemote(previous=>previous??[]); }
